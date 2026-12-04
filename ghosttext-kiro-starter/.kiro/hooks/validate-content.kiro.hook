@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "name": "Validate page content (legacy, superseded)",
+  "description": "Superseded by the v1 hook validate-content.json. Kept disabled so the history of the IDE 0.x hook stays visible; safe to delete.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["content/**/*.json"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Content changed. Run `npm run validate:pages`. If any page breaks the 40x24 grid or the 2048-byte limit, fix the content (shorten or paginate) and re-run until it passes."
+  }
+}

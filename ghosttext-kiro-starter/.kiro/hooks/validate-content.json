@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate page content",
+      "description": "v1 replacement for validate-content.kiro.hook: every page must still fit 40x24 and 2048 bytes (ghosttext 1.1-1.3, 5.2).",
+      "trigger": "PostFileSave",
+      "matcher": "content[\\\\/].*\\.json$",
+      "action": {
+        "type": "agent",
+        "prompt": "Page content changed. Run `npm run validate:pages`. If a page breaks the 40x24 grid or the 2048-byte limit, fix the content (shorten or split it) and re-run until it passes. You can preview a page with the ghosttext MCP tool render_page."
+      }
+    }
+  ]
+}

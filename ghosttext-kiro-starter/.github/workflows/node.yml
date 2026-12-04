@@ -1,0 +1,23 @@
+name: GhostText checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history so the Ghost Ledger can link commits
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run scan:secrets
+      - run: npm run lint
+      - run: npm run validate:pages
+      - run: npm run test:report
+      - run: npm run build
+      - run: npm run ledger

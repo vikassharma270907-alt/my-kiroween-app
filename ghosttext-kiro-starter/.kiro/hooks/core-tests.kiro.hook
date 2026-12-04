@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "name": "Run tests when core logic changes (legacy, superseded)",
+  "description": "Superseded by the v1 hook test-lint-on-save.json. Kept disabled so the history of the IDE 0.x hook stays visible; safe to delete.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/core/**/*.ts", "tests/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Core logic or tests changed. Run `npm test`. If a property test fails, show the shrunk counterexample, fix the implementation (not the test, unless the test is wrong), and re-run."
+  }
+}

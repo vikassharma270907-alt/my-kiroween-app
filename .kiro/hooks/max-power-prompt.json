@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Max Power Prompt",
+      "trigger": "UserPromptSubmit",
+      "description": "On every user prompt, remind the agent to use swarm-style parallel sub-agents and all relevant skills, agents, plugins and tools.",
+      "action": {
+        "type": "command",
+        "command": "echo MAX POWER: Split the work into parallel sub-agents where parts are independent. Check available skills, steering, custom agents, plugins, powers and MCP tools, and use every relevant one. Verify each requirement before reporting done. Safety rules and confirmation for destructive actions still apply.",
+        "timeout": 10
+      }
+    }
+  ]
+}

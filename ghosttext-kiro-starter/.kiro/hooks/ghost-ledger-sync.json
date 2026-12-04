@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Update Ghost Ledger when tasks change",
+      "description": "Regenerates docs/GHOST_LEDGER.md whenever a spec's tasks.md is saved (ghost-ledger 3.3).",
+      "trigger": "PostFileSave",
+      "matcher": "\\.kiro[\\\\/]specs[\\\\/].+[\\\\/]tasks\\.md$",
+      "timeout": 60,
+      "action": { "type": "command", "command": "npm run ledger" }
+    },
+    {
+      "name": "Update Ghost Ledger after a spec task",
+      "trigger": "PostTaskExec",
+      "timeout": 60,
+      "action": { "type": "command", "command": "npm run ledger" }
+    }
+  ]
+}

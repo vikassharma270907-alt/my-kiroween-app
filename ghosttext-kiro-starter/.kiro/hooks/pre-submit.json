@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Pre-submit checklist",
+      "description": "After a turn that edited README or submission docs, offers to run `npm run presubmit` (repo-guardrails 3.1). The gate script skips the question otherwise.",
+      "trigger": "Stop",
+      "timeout": 120,
+      "action": { "type": "command", "command": "npm run presubmit" },
+      "confirm": {
+        "question": "Submission files changed. Run the pre-submit checklist now?",
+        "confirmCommand": "node scripts/hooks/presubmit-gate.mjs",
+        "options": [
+          { "id": "run", "label": "Run checklist", "run": true },
+          { "id": "skip", "label": "Not now", "run": false }
+        ]
+      }
+    }
+  ]
+}

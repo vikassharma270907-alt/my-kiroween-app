@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Test and lint on save",
+      "description": "Keeps typecheck, the design check and all property tests green while the agent edits code (repo-guardrails 4.2).",
+      "trigger": "PostFileSave",
+      "matcher": "(src|tests|scripts|tools)[\\\\/].*\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A TypeScript file was saved. Run `npm run lint` and then `npm test`. If a property test fails, show the shrunk counterexample, fix the implementation (not the test, unless the test is wrong), add the counterexample as an example test, record it in docs/PBT_LOG.md, and re-run until green."
+      }
+    }
+  ]
+}

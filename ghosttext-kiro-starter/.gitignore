@@ -1,0 +1,18 @@
+node_modules/
+dist/
+public/pages.json
+reports/
+*.log
+.DS_Store
+# Personal tool configs (contain local paths); not part of the project.
+.mcp.json
+.agents/
+.vscode/
+.coderabbit.yaml
+# Personal machine setup scripts and the Python CI they scaffold (wrong stack for this repo).
+scripts/setup-project.ps1
+scripts/antigravity-sync.ps1
+scripts/antigravity-sync.cmd
+scripts/ralph/
+.github/workflows/ci.yml
+# Never ignore .kiro/ — judges review specs, steering and hooks.

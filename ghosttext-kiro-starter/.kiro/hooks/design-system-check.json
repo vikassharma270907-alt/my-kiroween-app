@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Design-system check on new UI files",
+      "description": "New components must follow .kiro/steering/design-system.md (repo-guardrails 2.1).",
+      "trigger": "PostFileCreate",
+      "matcher": "src[\\\\/]ui[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A new file was created under src/ui. Run `npm run check:design`. Then review the file against .kiro/steering/design-system.md: colours only through var(--token), buttons at least 44px with a visible label or aria-label, focus ring kept, every animation guarded by Calm and prefers-reduced-motion, and the ghost effect never the only cue. Fix what fails."
+      }
+    },
+    {
+      "name": "Design-system check on UI edits",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/]ui[\\\\/].*\\.css$",
+      "action": {
+        "type": "agent",
+        "prompt": "The stylesheet changed. Run `npm run check:design` and fix any raw colour, unguarded animation or removed focus outline it reports."
+      }
+    }
+  ]
+}

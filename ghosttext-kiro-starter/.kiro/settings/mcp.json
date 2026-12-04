@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ghosttext": {
+      "command": "node",
+      "args": ["--import", "tsx", "tools/mcp/server.ts"],
+      "disabled": false,
+      "autoApprove": ["render_page", "validate_page"]
+    },
+    "ghost-ledger-mcp": {
+      "command": "node",
+      "args": ["--import", "tsx", "tools/ghost-ledger-mcp/server.ts"],
+      "disabled": false,
+      "autoApprove": ["list_specs", "trace_feature", "coverage_report"]
+    }
+  }
+}
