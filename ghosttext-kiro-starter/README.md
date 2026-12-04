@@ -6,7 +6,7 @@ key, and read a 40x24 text page capped at 2 KB. The median mobile home page weig
 
 Built with Kiro for Kiroween 2026, Resurrection category.
 
-- Live demo: TODO add the Render URL (https://ghosttext.onrender.com or the name Render assigns)
+- Live demo: https://ghosttext-9sna.onrender.com (guided tour: https://ghosttext-9sna.onrender.com/#demo)
 - Demo video (under 3 minutes): TODO add the YouTube link
 - No login, no account, no API key. Judges can open the live URL with `#demo` for a 30-second guided tour.
 
