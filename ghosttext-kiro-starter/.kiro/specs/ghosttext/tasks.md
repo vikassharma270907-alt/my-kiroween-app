@@ -65,9 +65,10 @@ Status: `validate:pages` OK (9 pages), `npm test` 24/24 passed (P1-P7 included),
   - Notes: hand-rolled stdio JSON-RPC, no SDK dependency. Still `disabled: true` until smoke-tested.
 
 - [ ] 10. Deploy and verify (~20 min)
-  - Deploy static build (Vercel or Netlify); open the live URL in a clean/incognito browser and test on mobile.
+  - Deploy static build (Render); open the live URL in a clean/incognito browser and test on mobile.
   - _Requirements: 8.2_
-  - Notes: `netlify.toml` is ready (build `npm run build`, publish `dist`).
+  - Notes: `render.yaml` is the Blueprint (tests, then build, publish `dist`, Node 22, security headers).
+    `netlify.toml` stays as an alternative. Local run before deploy: 47/47 tests passed, build OK.
 
 - [ ] 11. Submission assets (~90 min)
   - README screenshot/GIF, `docs/KIRO_WRITEUP.md`, demo video (<3 min, public on YouTube), blog + social posts

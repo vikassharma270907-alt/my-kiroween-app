@@ -1,0 +1,30 @@
+# Render Blueprint: GhostText as a free static site on Render's CDN.
+# Dashboard: New > Blueprint > pick this GitHub repo > Apply. Render redeploys on every push to main.
+services:
+  - type: web
+    runtime: static
+    name: ghosttext
+    # --include=dev: vite, tsx, vitest and fast-check are devDependencies and are needed to build.
+    # Tests run first so the Ghost Ledger (page 810) shows real PASS/FAIL results from this build.
+    buildCommand: npm ci --include=dev && npm run test:report && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /pages.json
+        name: Cache-Control
+        value: no-cache

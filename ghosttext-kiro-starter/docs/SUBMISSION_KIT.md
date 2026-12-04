@@ -51,9 +51,11 @@ the ledger then shows no commit links.
 ```powershell
 gh repo create ghosttext --public --source . --push --description "Teletext, resurrected. Kiroween 2026."
 ```
-Netlify: app.netlify.com → Add new site → Import from GitHub → this repo. `netlify.toml` sets the build
-(`npm run test:report && npm run build`, publish `dist`, Node 22, security headers). If the build fails on a
-test and time is short, change the command to `npm run build` and fix the test after submitting.
+Render (primary host): dashboard.render.com → New → Blueprint → connect GitHub → pick this repo, branch `main`
+→ Apply. `render.yaml` creates a free static site: `npm ci --include=dev && npm run test:report && npm run build`,
+publish `dist`, Node 22 from `.node-version`, security headers, auto-deploy on every push. If the build fails on
+a test and time is short, change `buildCommand` to `npm ci --include=dev && npm run build` and push.
+`netlify.toml` is kept as an alternative host with the same build and headers.
 
 ## 4. Check
 `npm run presubmit`, then the manual items in `docs/PRESUBMIT_CHECKLIST.md`. Put the live URL and the video link

@@ -3,12 +3,17 @@
 GhostText was built in two stretches. The first built the core service from one spec (ghosttext: layout,
 renderer, navigation, weather, generator, UI, offline, MCP). The final session on 4 December 2026 added five
 more specs (Ghost Ledger, signal decay UI, demo mode, share card, repo guardrails), the v1 hooks, custom
-agents and a second MCP server. Sections marked **(you)** need facts only the submitter has.
+agents and a second MCP server.
+
+## Where the work started
+The first spec (`ghosttext`), the initial steering files and the two legacy `.kiro.hook` files began as a
+starter kit drafted outside Kiro, before its formats could be tested in Kiro (`START_HERE.md` is that kit's
+note). Kiro then ran the spec task by task and did the work described below.
 
 ## Surfaces: IDE, CLI, Web, Crew
 | Surface | What it offers | What this project used |
 | --- | --- | --- |
-| Kiro IDE | specs view with task runner, steering, hooks panel, MCP panel, sub-agents | Everything below. All code and specs were written here. |
+| Kiro IDE | specs view with task runner, steering, hooks panel, MCP panel, sub-agents | Everything below. |
 | Kiro CLI | the same `.kiro/hooks/*.json` and `.kiro/agents/*.md` files in a terminal session | The hook and agent files use the shared v1 schema so they work unchanged; not exercised in the CLI. |
 | Kiro Web | prompt, stop, session-start and tool-use hooks in the browser | Not used. File-save and task hooks (most of ours) are IDE and CLI only. |
 | Kiro Crew | several agents with their own models, prompts and tools working in parallel | `crew/agents/*.json` defines planner, builder and reviewer for Crew. Written, not run. |
@@ -57,7 +62,7 @@ What specs bought us that vibe coding would not have:
 | pre-submit | Stop, with a confirm prompt gated by `scripts/hooks/presubmit-gate.mjs` | offers `npm run presubmit` after submission docs change |
 
 The two IDE 0.x hooks (`*.kiro.hook`) are kept but disabled; the v1 files replace them.
-**(you)** Note what the hooks caught when they fired (the hooks panel keeps a history).
+
 
 ## MCP
 - `tools/mcp/server.ts` (ghosttext): `render_page` draws any page as the real 24x40 screen in chat, and
@@ -65,7 +70,7 @@ The two IDE 0.x hooks (`*.kiro.hook`) are kept but disabled; the v1 files replac
 - `tools/ghost-ledger-mcp/` (ghost-ledger-mcp): `list_specs`, `trace_feature` and `coverage_report` over the same
   ledger that page 810 shows. The planner agent calls `trace_feature` to confirm every new criterion has a task.
 Both are registered in `.kiro/settings/mcp.json`. Run `npm run mcp:smoke` to check them outside the IDE.
-**(you)** Describe one time a tool answered something you would otherwise have looked up by hand.
+
 
 ## Custom agents
 `.kiro/agents/planner.md` (writes only `.kiro/specs/**`), `builder.md` (one task at a time, test first, commit as
@@ -108,4 +113,4 @@ The agent's terminal tool returned no output in both stretches. Windows Smart Ap
 native `.node` files: it broke Kiro's terminal (`conpty.node`) and Vite's build (`rollup.win32-x64-msvc.node`).
 Kiro switched Rollup to its WebAssembly build through an npm `overrides` entry. Because the agent could not run
 commands, every build and test result in this repo was produced by the submitter running them by hand.
-**(you)** Paste the first `npm run check` result here.
+

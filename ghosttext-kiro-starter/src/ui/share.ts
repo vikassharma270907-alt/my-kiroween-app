@@ -12,7 +12,7 @@ const FONT = '"VT323", "Courier New", monospace';
 export interface CardInfo {
   page: string; // "200"
   tag: string; // the tag shown on screen
-  url: string; // shown in the corner, e.g. ghosttext.netlify.app/#p200
+  url: string; // shown in the corner, e.g. ghosttext.onrender.com/#p200
 }
 
 /** Read from <body> so Calm/High-contrast overrides on body.contrast are included. */

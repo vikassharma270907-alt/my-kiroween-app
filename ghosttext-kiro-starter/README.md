@@ -6,9 +6,11 @@ key, and read a 40x24 text page capped at 2 KB. The median mobile home page weig
 
 Built with Kiro for Kiroween 2026, Resurrection category.
 
-- Live demo: TODO add the Netlify URL
+- Live demo: TODO add the Render URL (https://ghosttext.onrender.com or the name Render assigns)
 - Demo video (under 3 minutes): TODO add the YouTube link
 - No login, no account, no API key. Judges can open the live URL with `#demo` for a 30-second guided tour.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/vikassharma270907-alt/ghosttext)
 
 <!-- TODO: press Share on page 200, save the PNG as docs/card.png, and add ![GhostText page 200](docs/card.png) here -->
 
@@ -31,7 +33,7 @@ npm run check        # typecheck + design check, page validation, 18 properties,
 Production build with offline mode: `npm run build && npm run preview`. The service worker only runs there.
 
 ## Demo steps for judges
-1. Open the live URL (or `http://localhost:5173/#demo`). Press **Demo**; it visits 100, 200, 600, 888, 810.
+1. Open the live URL and press **Demo**, or open `/#demo` to start the tour automatically. It visits 100, 200, 600, 888, 810.
 2. Press any key to take over. Type `200` for weather: the header shows LIVE, and the page decays if you wait.
 3. Type `810` for the Ghost Ledger, then `811`-`816` for one page per spec.
 4. Press **Calm** and **Contrast** to see the comfort modes; press **Share** to share or save the page as a PNG.

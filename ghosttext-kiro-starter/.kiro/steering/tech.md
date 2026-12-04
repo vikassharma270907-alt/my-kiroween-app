@@ -19,6 +19,7 @@ inclusion: always
   so the Ghost Ledger can link commits.
 - Never add a dependency without a one-line reason in the task notes. Never commit secrets or personal paths;
   the secret-scan hook blocks agent commits that contain them.
-- Netlify serves strict security headers (CSP allows only self, Google Fonts and Open-Meteo). Add any new
-  origin to `netlify.toml` in the same change.
+- Hosting: Render static site from `render.yaml` (Node from `.node-version`). It serves strict security
+  headers (CSP allows only self, Google Fonts and Open-Meteo). Add any new origin to `render.yaml` (and to
+  `netlify.toml`, kept as an alternative host) in the same change.
 - Keep every file small and readable; judges and automated review read this repo.

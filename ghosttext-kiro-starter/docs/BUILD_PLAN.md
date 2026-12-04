@@ -95,3 +95,6 @@ custom MCP server ghost-ledger-mcp, fast-check properties numbered globally P1..
   download, share card uses body tokens (High contrast), doc wording, 4 new example tests.
 - Still unverified: nothing has been compiled or run (terminal blocked). The submitter runs the
   commands in docs/SUBMISSION_KIT.md step 1.
+- 13:20 PT: submitter's local run passed 47/47 tests; production build includes every review fix;
+  page 810 showed "21 passing, 0 failing". Deploy target switched to Render (render.yaml, .node-version).
+  One local commit, no GitHub remote yet; push and Render setup need the submitter's accounts.

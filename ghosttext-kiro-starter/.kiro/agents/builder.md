@@ -14,7 +14,7 @@ permissions:
       match: ["npm run *", "npm test", "npx --no-install tsx *", "git status", "git diff *", "git add *", "git commit *", "git log *"]
       effect: allow
     - capability: shell
-      match: ["git push *", "git reset --hard *", "git clean *", "rm -rf *", "npx netlify-cli *"]
+      match: ["git push *", "git reset --hard *", "git clean *", "rm -rf *", "npx netlify-cli *", "render *"]
       effect: ask
     - capability: fs_write
       match: ["src/**", "tests/**", "scripts/**", "tools/**", "content/**", "docs/**", ".kiro/specs/**/tasks.md"]

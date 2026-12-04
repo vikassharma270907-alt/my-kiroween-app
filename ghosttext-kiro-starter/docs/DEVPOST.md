@@ -14,7 +14,8 @@ sample notices and market prices, and a hidden page 888.
 - Every header says whether the data is LIVE (fetched in the last 10 minutes), CACHED or SAMPLE.
 - The Halloween theme carries meaning: the older the data, the stronger the ghost image.
 - It works offline after one visit.
-- Page 810, the Ghost Ledger, traces every requirement in our Kiro specs to its task, property test and commit.
+- Page 810, the Ghost Ledger, traces every requirement in our Kiro specs to its task and commit, and to its
+  property test where one exists.
 - Demo Mode, Calm and High contrast modes, and a Share button that turns any page into a PNG.
 
 ## How we built it
@@ -24,7 +25,10 @@ the design system. Six v1 hooks run tests and lint on save, validate pages, scan
 before any agent commit, check new UI against the design system, regenerate the ledger when tasks change and
 offer a pre-submit check. Two hand-rolled MCP servers let Kiro render pages and query the ledger. Custom
 planner, builder and reviewer agents (with Crew versions) split the work. Vite, TypeScript, no framework, a
-hand-written service worker, Open-Meteo for weather, Netlify with a strict CSP.
+hand-written service worker, Open-Meteo for weather, and a Render static site with a strict CSP.
+
+Disclosure: the first spec, the initial steering files and two legacy hooks began as a starter kit drafted
+outside Kiro (`START_HERE.md`). Kiro then ran that spec task by task.
 
 ## Challenges
 Windows Smart App Control blocked Kiro's terminal and Rollup's native binary, so the agent could write code
@@ -40,7 +44,9 @@ Writing properties before code finds bugs before they exist. Specs are more usef
 
 ## What's next
 Community-submitted pages validated by the same generator, SMS and USSD delivery of the same 2 KB pages, and
-more live sources with the same honesty tags.
+more live sources with the same honesty tags. Also a QR "ghost relay" that passes a page from phone to phone
+with its original timestamp, so it arrives tagged CACHED and keeps ageing, and a "bytes on air" counter that
+shows how little data each visit used.
 
 ## Built with
-kiro, typescript, vite, vitest, fast-check, service-worker, open-meteo, netlify, mcp
+kiro, typescript, vite, vitest, fast-check, service-worker, open-meteo, render, mcp

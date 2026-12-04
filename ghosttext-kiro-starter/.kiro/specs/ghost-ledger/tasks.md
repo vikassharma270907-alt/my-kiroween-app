@@ -29,5 +29,6 @@ so `npm test` results are recorded by the submitter, not by the agent (see docs/
   - _Requirements: 3.3_
 
 - [ ] 7. Verify on the deployed site
-  - Open page 810 on the live URL; it should show PASS counts from the Netlify build's test report.
+  - Open page 810 on the live URL; it should show PASS counts from the Render build's test report.
+  - Notes: a local run on 4 Dec 2026 (13:05 PT) passed 47/47 tests and page 810 showed "21 passing, 0 failing".
   - _Requirements: 2.3, 3.1_
